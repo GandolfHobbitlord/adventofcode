@@ -3,7 +3,6 @@ from pathlib import Path
 with open(Path("2026") / "day3" / "day3_input.txt") as f:
 # with open(Path("2026") / "day3" / "day3_test.txt") as f:
     data = [line for line in f.read().split('\n')]
-# data = [parse_line(line) for line in f.read().split('\n')]
 
 # Some spaghetti today
 
@@ -15,7 +14,7 @@ def part1(data):
         for x in range(w):
             if data[y][x] == '.':
                 continue
-            xx = x +1
+            xx = x + 1
             while xx < w:
                 if data[y][xx] == '#':
                     if y+xx-x < h and data[y+xx-x][x] == '#' and data[y+xx-x][xx] == '#':
@@ -39,7 +38,6 @@ def part2(data):
         for x in range(w):
             if data[y][x] == '.':
                 continue
-            xx = x +1
             for yy in range(h-y):
                 for xx in range(1,w-x):
                     if data[y+yy][x+xx] == '#':
