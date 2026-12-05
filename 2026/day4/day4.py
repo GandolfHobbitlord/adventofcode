@@ -46,8 +46,3 @@ def solve(data,part2):
 
 print(f"Answer part 1 {solve(data.copy(),part2=False)}")
 print(f"Answer part 2 {solve(data.copy(),part2=True)}")
-
-
-
-
-
