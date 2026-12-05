@@ -1,13 +1,10 @@
 from operator import mul, floordiv
 
 def num(cur, op):
-    return op if cur == 0 else int(str(cur) + str(op))
+    return cur * 10 + op
 
 def arrow(cur, old, new):
     return int(str(cur).replace(str(old),str(new)))
-
-def backspace(cur):
-    return 0 if cur < 10 else int(str(cur)[:-1])
 
 test_buttons = {
 '[9]' : lambda x : num(x,9) ,
@@ -15,13 +12,13 @@ test_buttons = {
 '[/2]': lambda x : floordiv(x,2),
 '[1->9]':  lambda x : arrow(x, 1,9),
 '[oct]':  lambda x :int(oct(x)[2:]),
-'[bksp]': lambda x : backspace(x)
+'[bksp]': lambda x : floordiv(x,10)
 }
 
 real_buttons = {
 "[1->9]" : lambda x : arrow(x, 1,9),
 "[0->7]" : lambda x : arrow(x, 0,7),
-'[bksp]': lambda x : backspace(x),
+'[bksp]': lambda x : floordiv(x, 10),
 "[*6]" : lambda x : mul(x,6),
 "[*9]" :  lambda x : mul(x,9),
 "[9]" :  lambda x : num(x,9),
