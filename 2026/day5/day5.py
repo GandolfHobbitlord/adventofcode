@@ -1,28 +1,18 @@
+from operator import mul, floordiv
+
 def num(cur, op):
-    if cur == 0:
-        return op
-    else:
-        return int(str(cur) + str(op))
+    return op if cur == 0 else int(str(cur) + str(op))
 
-def div(cur, op):
-    return cur // op
-
-def mult(cur, op):
-    return cur*op
-
-def arrow(cur, fro, to):
-    return int(str(cur).replace(str(fro),str(to)))
+def arrow(cur, old, new):
+    return int(str(cur).replace(str(old),str(new)))
 
 def backspace(cur):
-    if cur < 10:
-        return 0
-    return int(str(cur)[:-1])
-
+    return 0 if cur < 10 else int(str(cur)[:-1])
 
 test_buttons = {
 '[9]' : lambda x : num(x,9) ,
-'[*9]': lambda x : mult(x,9),
-'[/2]': lambda x : div(x,2),
+'[*9]': lambda x : mul(x,9),
+'[/2]': lambda x : floordiv(x,2),
 '[1->9]':  lambda x : arrow(x, 1,9),
 '[oct]':  lambda x :int(oct(x)[2:]),
 '[bksp]': lambda x : backspace(x)
@@ -32,12 +22,12 @@ real_buttons = {
 "[1->9]" : lambda x : arrow(x, 1,9),
 "[0->7]" : lambda x : arrow(x, 0,7),
 '[bksp]': lambda x : backspace(x),
-"[*6]" : lambda x : mult(x,6),
-"[*9]" :  lambda x : mult(x,9),
+"[*6]" : lambda x : mul(x,6),
+"[*9]" :  lambda x : mul(x,9),
 "[9]" :  lambda x : num(x,9),
 "[2]" :  lambda x : num(x,2),
 "[oct]" : lambda x :int(oct(x)[2:]),
-"[/3]"  :lambda x : div(x,3),
+"[/3]"  :lambda x : floordiv(x,3),
 }
 
 def part1(buttons):
