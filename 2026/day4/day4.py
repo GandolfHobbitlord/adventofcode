@@ -1,14 +1,4 @@
 from pathlib import Path
-import numpy as np
-import re
-from collections import Counter
-from collections import defaultdict
-
-def parse_line(line):
-    # [int(i) for i in re.findall(r'-?\d+', line)]
-    m = re.match(r'(\d+)-(\d+) (\w): (\w+)', line)
-    lo, hi, char, password = m.groups()
-    return int(lo), int(hi), char, password
 
 with open(Path("2026") / "day4" / "day4_input.txt") as f:
 # with open(Path("2026") / "day4" / "day4_test.txt") as f:
@@ -26,8 +16,8 @@ def startswith(snippet, checker):
             new_snippet += s
         else:
             return False, snippet
-    # if len(snippet) > len(new_snippet):
-    #     new_snippet = snippet
+    if len(snippet) > len(new_snippet):
+        new_snippet = snippet # not really needed but added for completness
     return True, new_snippet
 
 def solve(data,part2):
@@ -38,22 +28,18 @@ def solve(data,part2):
         i = 0
         found_cost = False
         while not found_cost:
-            i+=1
+            i += 1
             snippet = line[:i]
             checker = line
             while True:
-                if len(checker) > len(snippet):
                     equal, snippet = startswith(snippet,checker)
                     if equal:
-                        checker = checker[len(snippet):]
-                    else:
-                        break
-                else:
-                    equal, snippet = startswith(snippet,checker)
-                    if equal:
-                        tot_cost += i
-                        found_cost= True
-                        break
+                        if len(snippet) < len(checker):
+                            checker = checker[len(snippet):]
+                        else:
+                            tot_cost += i
+                            found_cost = True
+                            break
                     else:
                         break
     return tot_cost
