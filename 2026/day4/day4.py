@@ -26,36 +26,41 @@ def startswith(snippet, checker):
             new_snippet += s
         else:
             return False, snippet
-    if len(snippet) > len(new_snippet):
-        new_snippet = snippet
+    # if len(snippet) > len(new_snippet):
+    #     new_snippet = snippet
     return True, new_snippet
 
-print(data)
-tot_cost = 0
-for line in data:
-    i = 0
-    found_cost = False
-    while not found_cost:
-        i+=1
-        snippet = line[:i]
-        checker = line
-        while True:
-            if len(checker) > len(snippet):
-                equal, snippet = startswith(snippet,checker)
-                if equal:
-                    checker = checker[len(snippet):]
+def solve(data,part2):
+    if part2:
+        data = [''.join(data)]
+    tot_cost = 0
+    for line in data:
+        i = 0
+        found_cost = False
+        while not found_cost:
+            i+=1
+            snippet = line[:i]
+            checker = line
+            while True:
+                if len(checker) > len(snippet):
+                    equal, snippet = startswith(snippet,checker)
+                    if equal:
+                        checker = checker[len(snippet):]
+                    else:
+                        break
                 else:
-                    break
-            else:
-                equal, snippet = startswith(snippet,checker)
-                if equal:
-                    print(f"found answer {snippet}, cost {i}")
-                    tot_cost += i
-                    found_cost= True
-                    break
-                else:
-                    break
-print(tot_cost)
+                    equal, snippet = startswith(snippet,checker)
+                    if equal:
+                        tot_cost += i
+                        found_cost= True
+                        break
+                    else:
+                        break
+    return tot_cost
+
+print(f"Answer part 1 {solve(data.copy(),part2=False)}")
+print(f"Answer part 2 {solve(data.copy(),part2=True)}")
+
 
 
 
