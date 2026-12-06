@@ -1,0 +1,56 @@
+from pathlib import Path
+import numpy as np
+import re
+from collections import Counter
+from collections import defaultdict
+import itertools
+import heapq
+
+def parse_line(line):
+    nums = [int(i) for i in re.findall(r'\d+', line)]
+
+    return nums[0], nums[1:]
+
+def djikstra(data,start,stop):
+    q =[]
+    score_dict = defaultdict(lambda: 1e12)
+    visited = set()
+    path = [start]
+    q.append((0,start,path))
+    heapq.heapify(q)
+    while q:
+        score, pos, path = heapq.heappop(q)
+        if score > score_dict[(pos)] or pos in visited:
+            continue
+        score_dict[(pos)] = score
+        if pos == stop:
+            return path
+        visited.add(pos)
+        for dst in data[pos]:
+            p = path.copy()
+            p.append(dst)
+            s = (score+1 ,dst, p)
+            heapq.heappush(q,s)
+
+with open(Path("2026") / "day6" / "day6_input.txt") as f:
+# with open(Path("2026") / "day6" / "day6_test.txt") as f:
+    # data = [line for line in f.read().split('\n')]
+    data = [parse_line(line) for line in f.read().split('\n')]
+
+conn = defaultdict(set)
+for src, dst in data:
+    for d in dst:
+        conn[src].add(d)
+        conn[d].add(src)
+
+corners = [src for src, dst in conn.items() if len(dst) == 2]
+
+furthest_node = -1
+longest = 0
+for node in conn.keys():
+    print(node)
+    distance = min(len(djikstra(conn,node,dst)) for dst in corners)
+    if distance > longest:
+        longest= distance
+        furthest_node = node
+print(furthest_node)
