@@ -1,14 +1,11 @@
 from pathlib import Path
 import numpy as np
 import re
-from collections import Counter
 from collections import defaultdict
-import itertools
 import heapq
 
 def parse_line(line):
     nums = [int(i) for i in re.findall(r'\d+', line)]
-
     return nums[0], nums[1:]
 
 def djikstra(data,start,stop):
@@ -47,10 +44,39 @@ corners = [src for src, dst in conn.items() if len(dst) == 2]
 
 furthest_node = -1
 longest = 0
-for node in conn.keys():
-    print(node)
-    distance = min(len(djikstra(conn,node,dst)) for dst in corners)
-    if distance > longest:
-        longest= distance
-        furthest_node = node
-print(furthest_node)
+#Spent way too much time overengineering a solution but this worked fine.
+# for node in conn.keys():
+#     distance = min(len(djikstra(conn,node,dst)) for dst in corners)
+#     if distance > longest:
+#         longest= distance
+#         furthest_node = node
+print(f"Answer part1: {furthest_node}")
+
+import pydot
+# Jusrt did looked at the graph manually. felt like cheating
+def visualize_grid(conn):
+    graph = pydot.Dot(
+        graph_type="graph",
+        layout="neato",
+    )
+
+    for node, neighbours in conn.items():
+        if node < 4:
+            color = "red"
+        elif node == 2026:
+            color = "green"
+        else:
+            color = "grey"
+        graph.add_node(pydot.Node(
+            node,color=color, style="filled"
+        ))
+
+        for neighbour in neighbours:
+                graph.add_edge(pydot.Edge(
+                    node,
+                    neighbour
+                ))
+
+    graph.write_png("grid.png")
+
+visualize_grid(conn)
