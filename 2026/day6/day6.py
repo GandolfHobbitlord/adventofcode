@@ -44,12 +44,12 @@ corners = [src for src, dst in conn.items() if len(dst) == 2]
 
 furthest_node = -1
 longest = 0
-#Spent way too much time overengineering a solution but this worked fine.
-# for node in conn.keys():
-#     distance = min(len(djikstra(conn,node,dst)) for dst in corners)
-#     if distance > longest:
-#         longest= distance
-#         furthest_node = node
+Spent way too much time overengineering a solution but this worked fine.
+for node in conn.keys():
+    distance = min(len(djikstra(conn,node,dst)) for dst in corners)
+    if distance > longest:
+        longest= distance
+        furthest_node = node
 print(f"Answer part1: {furthest_node}")
 
 import pydot
