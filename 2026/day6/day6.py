@@ -3,23 +3,22 @@ import numpy as np
 import re
 from collections import defaultdict
 import heapq
+import numpy as np
 
 def parse_line(line):
     nums = [int(i) for i in re.findall(r'\d+', line)]
     return nums[0], nums[1:]
 
-def djikstra(data,start,stop):
+def bfs(data,start,stop):
     q =[]
-    score_dict = defaultdict(lambda: 1e12)
     visited = set()
     path = [start]
     q.append((0,start,path))
     heapq.heapify(q)
     while q:
         score, pos, path = heapq.heappop(q)
-        if score > score_dict[(pos)] or pos in visited:
+        if pos in visited:
             continue
-        score_dict[(pos)] = score
         if pos == stop:
             return path
         visited.add(pos)
@@ -44,9 +43,9 @@ corners = [src for src, dst in conn.items() if len(dst) == 2]
 
 furthest_node = -1
 longest = 0
-Spent way too much time overengineering a solution but this worked fine.
+# Spent way too much time overengineering a solution but this worked fine.
 for node in conn.keys():
-    distance = min(len(djikstra(conn,node,dst)) for dst in corners)
+    distance = min(len(bfs(conn,node,dst)) for dst in corners)
     if distance > longest:
         longest= distance
         furthest_node = node
@@ -78,5 +77,27 @@ def visualize_grid(conn):
                 ))
 
     graph.write_png("grid.png")
+# visualize_grid(conn)
 
-visualize_grid(conn)
+#Graphviz felt like cheating, here is a numpy solution
+
+#Assume square
+side = int(np.sqrt(len(conn)))
+A = np.zeros((side,side),dtype=int)
+src = corners[0]
+paths = [((src,dst) , bfs(conn,src,dst)) for dst in corners[1:]]
+#Find an edge
+paths.sort(key= lambda x : len(x[1]))
+(src,dst), path = paths[0]
+A[0,:] = np.array(path)
+row = 1
+while row < side:
+    for neighbor in conn[src]:
+        if neighbor not in A:
+            src = neighbor
+    for neighbor in conn[dst]:
+        if neighbor not in A:
+            dst = neighbor
+    A[row,:] = np.array(bfs(conn,src,dst))
+    row+=1
+print(A)
