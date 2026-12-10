@@ -54,8 +54,8 @@ def part1(A):
     A[:] = '.'
     while not (new_A == A).all():
         A = new_A.copy()
-        for i in range(1,h-1):
-            for j in range(1,w-1):
+        for i in range(h):
+            for j in range(w):
                 if new_A[i,j] != ".":
                     continue
                 valids = get_valids(new_A,i,j)
