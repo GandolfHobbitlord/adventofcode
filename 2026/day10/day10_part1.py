@@ -22,7 +22,7 @@ def get_neighbors(r, c, grid,diag=False):
             neighbors.append((nr, nc))
     return neighbors
 
-
+#Unecessarily solve all robots at once
 def solve_maze(maze):
     robots =[]
     shelters = set()
