@@ -66,4 +66,4 @@ with open(Path("2026") / "day10" / "day10_input.txt") as f:
         tot_steps.append(solve_maze(maze))
 
 print(tot_steps)
-print(np.prod(tot_steps))
+print(np.prod(tot_steps,dtype=np.longlong))
