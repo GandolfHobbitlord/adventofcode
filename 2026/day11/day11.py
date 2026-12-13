@@ -10,18 +10,52 @@ def parse_line(line):
     lo, hi, char, password = m.groups()
     return int(lo), int(hi), char, password
 
-with open(Path("2026") / "day11" / "day11_input.txt") as f:
-# with open(Path("2026") / "day11" / "day11_test.txt") as f:
+# with open(Path("2026") / "day11" / "day11_input.txt") as f:
+with open(Path("2026") / "day11" / "day11_test.txt") as f:
     data = [line for line in f.read().split('\n')]
 
-acc = 2026
-for line in data:
-    if len(line.split(" ")) == 5:
-        exec(line)
-    else:
-        s = "".join(line.split(' ')[-3:])
-        if eval(s):
-            ss = "".join(line.split(' ')[:5])
-            exec(ss)
+#line number scale
+q = [(0, (-1e10, 1e10))]
 
-print(acc)
+while q:
+    line_nr, (lo, hi) = q.pop()
+    lo, hi = sorted([lo,hi])
+    if line_nr == len(data):
+        print(lo,hi)
+        continue
+    if lo > hi:
+        continue
+    line = data[line_nr]
+    # print(line)
+    if len(line.split(" ")) == 5:
+        exec(line.replace("acc","lo"))
+        exec(line.replace("acc","hi"))
+        q.append((line_nr+1,(lo,hi)))
+    else:
+        if_expr = "".join(line.split(' ')[-3:])
+        op, val = line.split(' ')[-2:]
+        val = int(val)
+        # acc < 5
+        ss = "".join(line.split(' ')[:5])
+        if eval(if_expr.replace("acc","lo")) and eval(if_expr.replace("acc","hi")):
+            #Whole interval passed
+            exec(ss.replace("acc","lo"))
+            exec(ss.replace("acc","hi"))
+            q.append((line_nr+1,(lo,hi)))
+        elif not eval(if_expr.replace("acc","lo")) and not eval(if_expr.replace("acc","hi")):
+            # Do nothing
+            q.append((line_nr+1,(lo,hi)))
+        # logical x_or
+        elif op == '<':
+            new_hi = val - 1
+            new_lo = val
+            q.append((line_nr, (lo, new_hi)))
+            q.append((line_nr, (new_lo,hi)))
+            #acc > 5
+        elif op == '>':
+            new_lo = val + 1
+            new_hi = val
+            q.append((line_nr, (lo, new_hi)))
+            q.append((line_nr, (new_lo,hi)))
+        else:
+            raise RuntimeError(f"Failed {op}")
