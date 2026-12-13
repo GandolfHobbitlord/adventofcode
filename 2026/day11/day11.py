@@ -10,18 +10,20 @@ def parse_line(line):
     lo, hi, char, password = m.groups()
     return int(lo), int(hi), char, password
 
-# with open(Path("2026") / "day11" / "day11_input.txt") as f:
-with open(Path("2026") / "day11" / "day11_test.txt") as f:
+with open(Path("2026") / "day11" / "day11_input.txt") as f:
+# with open(Path("2026") / "day11" / "day11_test.txt") as f:
     data = [line for line in f.read().split('\n')]
 
 #line number scale
 q = [(0, (-1e10, 1e10))]
-
+count = 0
 while q:
     line_nr, (lo, hi) = q.pop()
     lo, hi = sorted([lo,hi])
     if line_nr == len(data):
         print(lo,hi)
+        if lo <= 2026 and hi >= 2026:
+            count +=1
         continue
     if lo > hi:
         continue
@@ -59,3 +61,4 @@ while q:
             q.append((line_nr, (new_lo,hi)))
         else:
             raise RuntimeError(f"Failed {op}")
+print(count)
